@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 import com.project.marketanalyzer.exception.ResourceNotFoundException;
 import com.project.marketanalyzer.exception.ResourceAlreadyExistsException;
-import com.project.marketanalyzer.model.Company;
+import com.project.marketanalyzer.entity.Company;
 import com.project.marketanalyzer.repository.CompanyRepo;
 
 import jakarta.transaction.Transactional;
@@ -48,7 +48,7 @@ public class CompanyService {
         Company company = companyRepo.findByName(trimmedName)
                             .orElseThrow(() -> new ResourceNotFoundException("Company with name '" + trimmedName + "' does not exist."));
         
-        return "Company Name: " + company.getName() + "\nWebsite: " + company.getWebsite() + "\nLogo: " + company.getLogo();
+        return "Company Found: " + company.toString();
     }
 
     @Transactional

@@ -6,7 +6,7 @@ import java.util.Set;
 
 import org.springframework.stereotype.Service;
 
-import com.project.marketanalyzer.model.Job;
+import com.project.marketanalyzer.entity.Job;
 import com.project.marketanalyzer.repository.JobRepo;
 
 import jakarta.transaction.Transactional;
@@ -50,6 +50,14 @@ public class JobService {
         jobRepo.save(job);
         
         return "Job saved successfully!";
+    }
+
+    @Transactional
+    public String getJobByTitle(String title) {
+        validateTitle(title);
+        Job job = jobRepo.findByName(title.trim())
+                .orElseThrow(() -> new IllegalArgumentException("Job with title '" + title.trim() + "' does not exist."));
+        return "Job found: " + job.toString();
     }
 
     // Helper Methods

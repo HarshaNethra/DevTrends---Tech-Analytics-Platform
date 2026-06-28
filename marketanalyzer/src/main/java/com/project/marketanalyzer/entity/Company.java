@@ -1,4 +1,4 @@
-package com.project.marketanalyzer.model;
+package com.project.marketanalyzer.entity;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

@@ -4,7 +4,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.project.marketanalyzer.model.Technology;
+import com.project.marketanalyzer.entity.Technology;
 
 public interface TechnologyRepo extends JpaRepository<Technology, Integer> {
     boolean existsByName(String name);

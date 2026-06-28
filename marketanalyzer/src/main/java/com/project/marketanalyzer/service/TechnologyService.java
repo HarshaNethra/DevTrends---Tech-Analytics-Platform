@@ -4,7 +4,7 @@ import org.springframework.stereotype.Service;
 
 import com.project.marketanalyzer.exception.ResourceNotFoundException;
 import com.project.marketanalyzer.exception.ResourceAlreadyExistsException;
-import com.project.marketanalyzer.model.Technology;
+import com.project.marketanalyzer.entity.Technology;
 import com.project.marketanalyzer.repository.TechnologyRepo;
 
 import jakarta.transaction.Transactional;
@@ -43,7 +43,7 @@ public class TechnologyService {
         Technology technology = technologyRepo.findByName(trimmedName)
                             .orElseThrow(() -> new ResourceNotFoundException("Technology with name '" + trimmedName + "' does not exist."));
         
-        return "Technology Name: " + technology.getName() + "\nCategory: " + technology.getCategory();
+        return "Technology Found: " + technology.toString();
     }
 
     @Transactional

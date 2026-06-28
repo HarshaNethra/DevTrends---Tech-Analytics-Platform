@@ -1,4 +1,7 @@
-package com.project.marketanalyzer.model;
+package com.project.marketanalyzer.entity;
+
+import java.math.BigDecimal;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -9,16 +12,28 @@ import jakarta.persistence.Table;
 import lombok.Data;
 
 @Entity
-@Table(name="technologies")
+@Table(name="jobs")
 @Data
-public class Technology {
+public class Job {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     @Column(nullable = false)
-    private String name;
+    private String title;
 
     @Column(nullable = false)
-    private String category;
+    private String location;
+
+    @Column
+    private BigDecimal salary;
+
+    @Column
+    private Integer experience;
+
+    @Column(nullable = false)
+    private String type;
+
+    @Column(nullable = false)
+    private LocalDate postedDate;
 }
