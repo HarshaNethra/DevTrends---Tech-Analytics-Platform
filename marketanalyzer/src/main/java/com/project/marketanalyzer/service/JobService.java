@@ -55,7 +55,7 @@ public class JobService {
     @Transactional
     public String getJobByTitle(String title) {
         validateTitle(title);
-        Job job = jobRepo.findByName(title.trim())
+        Job job = jobRepo.findByTitle(title.trim())
                 .orElseThrow(() -> new IllegalArgumentException("Job with title '" + title.trim() + "' does not exist."));
         return "Job found: " + job.toString();
     }
